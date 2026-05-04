@@ -1,0 +1,26 @@
+EDRMC Social Registry Odoo (namespace edrmc)
+===========================================
+
+Package definition (addons + Odoo base):
+  packaging/packages/edrmc-social-registry/1.5.14.txt
+  Upstream reference:
+  https://github.com/OpenG2P/openg2p-packaging/blob/main/packaging/packages/edrmc-social-registry/1.5.14.txt
+
+Dependencies baked into the image by packaging:
+  - openg2p-social-registry-community-addons v1.2.5 (OCA)
+  - openg2p-registry v1.5.2
+  - openg2p-social-registry v1.5.2
+  - openg2p-edrmc v1.5.14
+
+Build image locally (requires Docker + git network):
+  chmod +x packaging/build-edrmc-1.5.14.sh
+  ./packaging/build-edrmc-1.5.14.sh
+
+GitHub Actions (fork): workflow_dispatch "package_docker.yml" with package path:
+  edrmc-social-registry/1.5.14.txt
+
+Runtime (cluster):
+  - PostgreSQL reachable from the pod; create DB + user.
+  - Secrets: odoo-db (username, password), odoo-admin (master-password).
+  - Replace REPLACE_WITH_POSTGRES_SERVICE in odoo-deployment.yaml.
+  - Optional: Ingress, SMTP env vars per packaging/docker-entrypoint.d/
